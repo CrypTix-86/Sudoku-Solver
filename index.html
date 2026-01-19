@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sudoku Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Sudoku Studio</p>
+          <h1>Design your puzzle. Solve it with strategy.</h1>
+          <p class="lead">
+            Craft a grid, request a strategic hint, or watch a full solve unfold one
+            elegant move at a time.
+          </p>
+        </div>
+        <div class="hero-card">
+          <p class="hero-label">Live Status</p>
+          <p id="status" class="hero-status">Enter numbers to begin.</p>
+          <div class="hero-meta">
+            <span id="filled-count">0</span>
+            <span>cells filled</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="board-card">
+          <div class="board-header">
+            <div>
+              <h2>Grid Workspace</h2>
+              <p>Click a square and use the keypad or your keyboard.</p>
+            </div>
+            <div class="mode-pill" id="mode-pill">Edit mode</div>
+          </div>
+
+          <div id="sudoku-grid" class="grid" aria-label="Sudoku grid"></div>
+
+          <div class="board-footer">
+            <div>
+              <p class="footer-title">Hint logic used</p>
+              <p id="hint-reason" class="footer-detail">Naked &amp; hidden singles.</p>
+            </div>
+            <div>
+              <p class="footer-title">Solve speed</p>
+              <div class="speed-control">
+                <input id="speed" type="range" min="60" max="420" value="160" />
+                <span id="speed-label">160ms</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="control-card">
+          <div class="control-section">
+            <h3>Number Pad</h3>
+            <div class="pad" id="number-pad"></div>
+            <button id="erase" class="ghost">Erase</button>
+          </div>
+          <div class="control-section">
+            <h3>Actions</h3>
+            <button id="hint" class="primary">Hint</button>
+            <button id="solve" class="accent">Full Solve</button>
+            <button id="clear" class="ghost">Clear Grid</button>
+          </div>
+          <div class="control-section">
+            <h3>Import Puzzle <span class="badge-muted">not functional</span></h3>
+            <input id="image-upload" class="file-input" type="file" accept="image/*" />
+            <button id="scan" class="ghost">Scan Image</button>
+            <p class="helper">Best results with a cropped, front-facing grid photo.</p>
+          </div>
+          <div class="control-section note">
+            <h3>Strategy First</h3>
+            <p>
+              Hints prioritize classic techniques first. Full solve animates only
+              valid placements, one deliberate step at a time.
+            </p>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
