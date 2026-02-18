@@ -6,7 +6,7 @@ A polished, interactive Sudoku workspace that lets you design a puzzle, request 
 - Click or type to fill the 9x9 grid
 - Hint button uses classic Sudoku singles (naked + hidden)
 - Full solve animates only valid placements (no visible backtracking)
-- Import a Sudoku image to auto-fill the grid (currently unreliable)
+- Import a Sudoku image to auto-fill the grid, including partially completed puzzles
 - Responsive layout with a focused, professional aesthetic
 
 ## Getting Started
@@ -26,4 +26,4 @@ Then open the local URL printed in the terminal.
 ## Notes
 - If a grid has conflicts, the app will highlight the cells and block hints/solve.
 - Solve speed can be adjusted using the slider beneath the grid.
-- For image import, use a clear, cropped, front-facing photo of the grid.
+- For image import, use a clear, front-facing photo of the grid for best OCR accuracy.

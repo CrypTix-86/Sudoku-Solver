@@ -7,85 +7,104 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    <div class="app">
-      <header class="hero">
-        <div>
-          <p class="eyebrow">Sudoku Studio</p>
-          <h1>Design your puzzle. Solve it with strategy.</h1>
-          <p class="lead">
-            Craft a grid, request a strategic hint, or watch a full solve unfold one
-            elegant move at a time.
-          </p>
-        </div>
-        <div class="hero-card">
-          <p class="hero-label">Live Status</p>
-          <p id="status" class="hero-status">Enter numbers to begin.</p>
-          <div class="hero-meta">
-            <span id="filled-count">0</span>
-            <span>cells filled</span>
-          </div>
-        </div>
-      </header>
-
-      <main class="layout">
-        <section class="board-card">
-          <div class="board-header">
-            <div>
-              <h2>Grid Workspace</h2>
-              <p>Click a square and use the keypad or your keyboard.</p>
-            </div>
-            <div class="mode-pill" id="mode-pill">Edit mode</div>
-          </div>
-
-          <div id="sudoku-grid" class="grid" aria-label="Sudoku grid"></div>
-
-          <div class="board-footer">
-            <div>
-              <p class="footer-title">Hint logic used</p>
-              <p id="hint-reason" class="footer-detail">Naked &amp; hidden singles.</p>
-            </div>
-            <div>
-              <p class="footer-title">Solve speed</p>
-              <div class="speed-control">
-                <input id="speed" type="range" min="60" max="420" value="160" />
-                <span id="speed-label">160ms</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <aside class="control-card">
-          <div class="control-section">
-            <h3>Number Pad</h3>
-            <div class="pad" id="number-pad"></div>
-            <button id="erase" class="ghost">Erase</button>
-          </div>
-          <div class="control-section">
-            <h3>Actions</h3>
-            <button id="hint" class="primary">Hint</button>
-            <button id="solve" class="accent">Full Solve</button>
-            <button id="clear" class="ghost">Clear Grid</button>
-          </div>
-          <div class="control-section">
-            <h3>Import Puzzle <span class="badge-muted">not functional</span></h3>
-            <input id="image-upload" class="file-input" type="file" accept="image/*" />
-            <button id="scan" class="ghost">Scan Image</button>
-            <p class="helper">Best results with a cropped, front-facing grid photo.</p>
-          </div>
-          <div class="control-section note">
-            <h3>Strategy First</h3>
-            <p>
-              Hints prioritize classic techniques first. Full solve animates only
-              valid placements, one deliberate step at a time.
+    <div class="app-shell">
+      <div class="app-frame">
+        <header class="hero panel">
+          <div class="hero-copy">
+            <p class="overline">sudoku studio</p>
+            <h1>solve with strategy, not brute force.</h1>
+            <p class="lead">
+              Build a puzzle, request a focused hint, or run a full solve with
+              deliberate, readable steps.
             </p>
           </div>
-        </aside>
-      </main>
+
+          <div class="hero-utilities">
+            <div class="status-card">
+              <p class="overline">live status</p>
+              <p id="status" class="status-text">enter numbers to begin.</p>
+            </div>
+            <div class="nav-cluster">
+              <span class="chip-label">mode</span>
+              <span id="mode-pill" class="chip-value">edit mode</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="stats-grid" aria-label="Puzzle metrics">
+          <article class="panel stat-card">
+            <p class="overline">filled cells</p>
+            <p class="stat-value"><span id="filled-count">0</span><span>/81</span></p>
+          </article>
+          <article class="panel stat-card">
+            <p class="overline">hint method</p>
+            <p id="hint-reason" class="stat-detail">naked &amp; hidden singles.</p>
+          </article>
+          <article class="panel stat-card">
+            <p class="overline">solve cadence</p>
+            <div class="range-row">
+              <input id="speed" type="range" min="60" max="420" value="160" />
+              <span id="speed-label">160ms</span>
+            </div>
+          </article>
+        </section>
+
+        <main class="workspace">
+          <section class="panel board-panel">
+            <div class="section-head">
+              <div>
+                <p class="overline">grid workspace</p>
+                <p class="section-copy">
+                  click a cell and use your keyboard or the number pad.
+                </p>
+              </div>
+            </div>
+            <div id="sudoku-grid" class="grid" aria-label="Sudoku grid"></div>
+          </section>
+
+          <aside class="control-stack">
+            <section class="panel control-panel">
+              <div class="control-section">
+                <p class="overline">number pad</p>
+                <div class="pad" id="number-pad"></div>
+                <button id="erase" class="ghost-btn">erase</button>
+              </div>
+
+              <div class="control-section">
+                <p class="overline">actions</p>
+                <button id="hint" class="primary-btn">hint</button>
+                <button id="solve" class="primary-btn accent-btn">full solve</button>
+                <button id="clear" class="ghost-btn">clear grid</button>
+              </div>
+            </section>
+
+            <section class="panel control-panel">
+              <div class="control-section">
+                <p class="overline">import puzzle</p>
+                <input id="image-upload" class="file-input" type="file" accept="image/*" />
+                <button id="scan" class="ghost-btn">scan image</button>
+                <p class="helper">
+                  use a clear, front-facing grid photo. partially filled puzzles are
+                  supported.
+                </p>
+              </div>
+
+              <div class="note-card">
+                <p class="overline">strategy first</p>
+                <p>
+                  hints prioritize classic singles. full solve animates only valid
+                  placements in sequence.
+                </p>
+              </div>
+            </section>
+          </aside>
+        </main>
+      </div>
     </div>
 
     <script type="module" src="/src/main.js"></script>
